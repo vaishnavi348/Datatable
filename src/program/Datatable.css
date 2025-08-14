@@ -1,0 +1,389 @@
+
+
+:root{
+  --primary: #156895;    /* corporate blue */
+  --primary-dark: #1977bb;
+  --muted: #7599df;      /* neutral text */
+  --bg: #e4edf6;         /* page background */
+  --card: #ffffff;       
+  --accent: #b4d0e4;     
+  --border: #e6eef8;
+  --text: #0f1724;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* center whole component visually (works even if outer div has no class) */
+h2[align="center"] {
+  margin: 36px auto 0;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--primary);
+  text-align: center;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center; /* Center align buttons */
+  gap: 12px; /* Space between buttons */
+  flex-wrap: wrap; /* Wrap on small screens */
+  margin-top: 20px;
+}
+
+.button-container button {
+  background: linear-gradient(135deg, #4f7bab, #488ce5);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.button-container button:hover {
+  background: linear-gradient(135deg, #6badf3, #2076d9);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.button-container button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+h2[align="center"] + p,
+h2[align="center"] + p + p,
+table {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+/* A dedicated centered card using table as anchor */
+table {
+  width: 100%;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(14, 30, 37, 0.06);
+  border: 1px solid var(--border);
+}
+
+
+p[align="center"] {
+  display: flex;
+  justify-content: center;   /* center by default */
+  gap: 12px;
+  align-items: center;
+  margin: 18px auto 8px;
+  max-width: 1100px;
+  padding: 0 14px;
+}
+
+
+/* Input (search) */
+input[type="text"] {
+  width: 320px;
+  max-width: 40%;
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 8px 0 0 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+
+/* Focus style */
+input[type="text"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(3, 55, 102, 0.08);
+}
+
+/* Search button next to input — make them visually connected */
+p[align="center"] > button:first-of-type,
+.search-btn {
+  padding: 10px 16px;
+  border-radius: 0 8px 8px 0;
+  border: none;
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(3, 55, 102, 0.12);
+  transition: transform .08s ease, box-shadow .12s ease, background .12s ease;
+}
+
+/* search button hover/active */
+p[align="center"] > button:first-of-type:hover,
+.search-btn:hover {
+  transform: translateY(-1px);
+  background: var(--primary-dark);
+}
+
+
+select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(3, 55, 102, 0.03);
+}
+
+/* make the select area compact and center it */
+p[align="center"] select {
+  min-width: 110px;
+}
+
+/* ---------- Table header & body ---------- */
+table thead {
+  background: linear-gradient(90deg, rgba(3,115,181,0.08), rgba(3,115,181,0.03));
+}
+
+table th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  letter-spacing: 0.2px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* body rows */
+table tbody tr {
+  transition: background .12s ease, transform .06s ease;
+}
+
+table tbody tr:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+table td {
+  padding: 12px 18px;
+  font-size: 14px;
+  color: #253244;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* subtle alternate row shading for readability */
+table tbody tr:nth-child(odd) td {
+  background: rgba(250,250,252,0.6);
+}
+
+/* responsive: make table scroll on small screens */
+@media (max-width: 900px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  table thead {
+    display: none;
+  }
+
+  table tbody tr {
+    margin-bottom: 10px;
+    background: var(--card);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  table tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: none;
+  }
+
+  table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: 12px;
+  }
+}
+
+/* ---------- Pagination buttons (the p with many buttons) ---------- */
+p[align="center"] button {
+  padding: 8px 12px;
+  margin: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #f1f5f9;
+  color: #0f1724;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .12s ease, transform .06s ease;
+  box-shadow: 0 3px 8px rgba(15, 23, 36, 0.04);
+}
+
+p[align="center"]:nth-of-type(2) {
+  margin-top: 18px;
+  margin-bottom: 12px;
+}
+
+p[align="center"] button:hover {
+  background: linear-gradient(180deg, #e6f2fb, #dff0fb);
+  transform: translateY(-2px);
+}
+
+p[align="center"] button.active,
+p[align="center"] button[aria-current="page"] {
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(3, 55, 102, 0.14);
+  transform: translateY(-1px);
+}
+
+table caption,
+h2[align="center"] + p {
+  color: gray;
+}
+
+td {
+  word-break: break-word;
+}
+
+button:focus,
+input:focus,
+select:focus {
+  outline: 3px solid rgba(3,115,181,0.12);
+  outline-offset: 2px;
+}
+
+
+/*  */
+/*  Search bar responsiveness */
+p[align="center"].search-bar {
+  flex-wrap: wrap; /* allow wrapping on small screens */
+}
+
+p[align="center"].search-bar input[type="text"] {
+  flex: 1;
+  max-width: 250px;
+}
+
+p[align="center"].search-bar button {
+  flex-shrink: 0;
+}
+
+/* Pagination button responsiveness */
+.button-container {
+  flex-wrap: wrap;
+}
+
+.button-container button {
+  padding: 8px 14px;
+}
+
+@media (max-width: 768px) {
+  h2[align="center"] {
+    font-size: 20px;
+    margin-top: 20px;
+  }
+
+  table th,
+  table td {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .button-container button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  select {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  /*  Make search input & button full width on very small screens */
+  p[align="center"].search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  p[align="center"].search-bar input[type="text"],
+  p[align="center"].search-bar button {
+    width: 100%;
+    border-radius: 8px;
+    margin: 4px 0;
+  }
+
+  /*  Table to card view */
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+    width: 100%;
+  }
+
+  table thead {
+    display: none;
+  }
+
+  table tbody tr {
+    background: var(--card);
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  }
+
+  table tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 6px;
+    border: none;
+    font-size: 13px;
+  }
+
+  table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+
+/*  Very small screens fix */
+@media (max-width: 400px) {
+  .button-container button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  select {
+    min-width: 90px;
+    font-size: 12px;
+  }
+}
+/* ---------- End of file ---------- */
