@@ -3,12 +3,13 @@ import './App.css'
 import Datatable from './program/Datatable'
 
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
 
   return (
    <>
       <Datatable/>
+    
+
     </>
   )
 }
